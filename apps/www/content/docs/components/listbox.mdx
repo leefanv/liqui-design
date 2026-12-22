@@ -1,0 +1,78 @@
+---
+title: Listbox
+description: An always-visible list of selectable options on a single glass surface.
+---
+
+<ComponentPreview name="listbox-demo" />
+
+## Installation
+
+```bash
+npx shadcn@latest add https://liqui.design/r/listbox.json
+```
+
+Installing more than one? Register the namespace once in `components.json` and
+drop the URLs:
+
+```json title="components.json"
+{
+  "registries": {
+    "@liqui-design": "https://liqui.design/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @liqui-design/listbox
+```
+
+## Usage
+
+```tsx
+import {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox';
+```
+
+```tsx
+<Listbox defaultValue="classic">
+  <ListboxLabel>Glass finish</ListboxLabel>
+  <ListboxList>
+    <ListboxItem value="classic">Classic</ListboxItem>
+    <ListboxItem value="prism">Prism</ListboxItem>
+    <ListboxItem value="frost">Frost</ListboxItem>
+  </ListboxList>
+</Listbox>
+```
+
+This wraps Base UI's `Listbox`, shipped as a **preview** in 1.10 — the API may
+still move.
+
+## Multiple selection
+
+<ComponentPreview name="listbox-multiple" />
+
+Pass `multiple` to toggle each item independently, or `multiple="opt-in"` for
+modifier-key multi-selection.
+
+## Notes
+
+### Inline glass, not a floating popup
+
+`ListboxList` uses the same 12px radius and concentric item corners as
+[Select](/docs/components/select) and [Menu](/docs/components/menu), but sits
+inline on the page rather than floating above it — so it omits `elevated` by
+default. Pass `glass={{ elevated: true }}` if you mount it inside a floating
+chrome panel.
+
+### Selection vs. keyboard highlight
+
+In a dropdown menu, the highlighted row is transient; in a listbox, the selected
+row stays visible after focus moves away. Selected rows carry `--lq-accent` and
+a check mark, while keyboard focus (`data-highlighted`) paints a highlight wash
+on unselected items and an inset ring when landing on an already-selected item.

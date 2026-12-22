@@ -10,12 +10,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "registry:build": "tsx ./scripts/build-registry.mts",
     "postinstall": "fumadocs-mdx",
-    "test:checks": "playwright test checks.spec.ts",
-    "test:visual": "playwright test visual.spec.ts",
-    "test:visual:update": "playwright test visual.spec.ts --update-snapshots"
+    "test:checks": "playwright test checks.spec.ts"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@liqui-design/glass": "workspace:*",
     "@next/third-parties": "^16.3.0",
     "class-variance-authority": "^0.7.1",
