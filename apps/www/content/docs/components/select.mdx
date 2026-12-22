@@ -59,6 +59,43 @@ The full anatomy also ships `SelectGroup`, `SelectGroupLabel` and
 popup and `Select.List` — pass positioner props (`side`, `align`, `sideOffset`)
 straight to it.
 
+## Filtering
+
+<ComponentPreview name="select-filter" className="min-h-[480px]" />
+
+Wrap the select in `SelectFilterProvider`, put `SelectInput` at the top of
+`SelectContent`, and place the items inside `SelectList`. The search field stays
+pinned at the top of the glass popup while the list scrolls beneath it.
+
+```tsx
+<SelectFilterProvider>
+  <Select items={zones} defaultValue="America/Los_Angeles">
+    <SelectTrigger className="w-64">
+      <SelectValue placeholder="Choose a time zone" />
+    </SelectTrigger>
+    <SelectContent className="w-64">
+      <SelectInput aria-label="Search time zones" placeholder="Search time zones" />
+      <SelectEmpty>No matching time zones.</SelectEmpty>
+      <SelectList>
+        <SelectSection>
+          <SelectGroupLabel>Americas</SelectGroupLabel>
+          <SelectItem value="America/Los_Angeles">Pacific Time (Los Angeles)</SelectItem>
+          <SelectItem value="America/New_York">Eastern Time (New York)</SelectItem>
+        </SelectSection>
+      </SelectList>
+    </SelectContent>
+  </Select>
+</SelectFilterProvider>
+```
+
+This is Base UI's select filtering, which it ships as a **preview** in 1.10 —
+the API may still move.
+
+`SelectSection` works the same way as [Menu's](/docs/components/menu#filtering)
+`MenuSection`: it is a group with a leading separator that renders only when
+another visible section precedes it, so filtering out a group never leaves a
+stray divider at the top or bottom of the list.
+
 ## Notes
 
 ### The popup does not overlap the trigger

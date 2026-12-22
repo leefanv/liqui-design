@@ -33,9 +33,7 @@ jobs:
       # its webServer, but that run is cached and this fails fast and legibly
       # if the workspace itself is broken.
       - run: pnpm build
-      # Console errors, layout invariants and filter-cache behaviour. The
-      # screenshot suite (e2e/visual.spec.ts) is a local tool and is not run
-      # here — see CONTRIBUTING.
+      # Console errors, layout invariants and filter-cache behaviour.
       - run: pnpm --filter www test:checks
       - uses: actions/upload-artifact@v5
         if: failure()

@@ -6,7 +6,7 @@
 
 **Liquid glass for React. No WebGL.**
 
-38 [Base UI](https://base-ui.com) components on one refraction kernel — a
+40 [Base UI](https://base-ui.com) components on one refraction kernel — a
 canvas-baked displacement map and an SVG filter. Nothing renders per frame, and
 it refracts in Safari and Firefox too, wherever the backdrop is known.
 
@@ -133,12 +133,14 @@ See the [theming handbook](https://liqui.design/docs/handbook/theming).
 | [Fieldset](https://liqui.design/docs/components/fieldset) | A legend and a gap; the container deliberately isn't a surface |
 | [Form](https://liqui.design/docs/components/form) | Server errors routed to the field they belong to |
 | [Input](https://liqui.design/docs/components/input) | A transparent input inside a glass surface, with slots on the same lens |
+| [Listbox](https://liqui.design/docs/components/listbox) | An always-visible list of selectable options on a single glass surface |
 | [Menu](https://liqui.design/docs/components/menu) | A dropdown, kept clear of the glass trigger it hangs from |
 | [Menubar](https://liqui.design/docs/components/menubar) | One strip, several menus, and triggers that flatten inside it |
 | [Meter](https://liqui.design/docs/components/meter) | A reading on a refracting track, with a wash that changes colour |
 | [Navigation Menu](https://liqui.design/docs/components/navigation-menu) | One panel that moves between triggers and snaps to size |
 | [Number Field](https://liqui.design/docs/components/number-field) | One group, one lens, and two steppers drawn as divisions of it |
 | [OTP Field](https://liqui.design/docs/components/otp-field) | Six identical surfaces that cost one, sharing a cached map |
+| [Password Field](https://liqui.design/docs/components/password-field) | A password input and flat visibility toggle sharing one glass surface |
 | [Popover](https://liqui.design/docs/components/popover) | A glass panel with a drawn tail, holding flattened controls |
 | [Preview Card](https://liqui.design/docs/components/preview-card) | Popover's surface with the frost turned up |
 | [Progress](https://liqui.design/docs/components/progress) | The track is the lens; the fill is a wash laid over it |

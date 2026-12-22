@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { LiquiGlass, type LiquiGlassProps } from '@liqui-design/glass';
 
@@ -21,10 +22,28 @@ import { cn } from '@/lib/utils';
  * returns `null` while closed. Reopening is still cheap: the displacement map
  * is cached by size and the SVG filter lives in a registry that outlives the
  * popup, so only the very first open pays for generation.
+ *
+ * **Filtering** (Base UI 1.10, preview) wraps the select in `SelectFilterProvider`
+ * and puts a `SelectInput` above `SelectList` inside `SelectContent`. Because
+ * `SelectContent` renders `Select.List` automatically for a plain select, the
+ * provider flags a context so `SelectContent` hands list ownership to the
+ * explicit `SelectList` — keeping the search field pinned above the scroll area.
+ * As in Menu, `SelectSection` is a group with a conditional leading separator
+ * so empty filtered groups never leave stray rules behind.
  */
+
+const SelectFilterContext = React.createContext(false);
 
 export const Select = BaseSelect.Root;
 export const SelectGroup = BaseSelect.Group;
+
+export function SelectFilterProvider({ children, ...props }: BaseSelect.FilterProvider.Props) {
+  return (
+    <SelectFilterContext.Provider value={true}>
+      <BaseSelect.FilterProvider {...props}>{children}</BaseSelect.FilterProvider>
+    </SelectFilterContext.Provider>
+  );
+}
 
 // A pop-up button: a capsule at this height, as Apple draws it.
 const TRIGGER_GLASS = {
@@ -118,6 +137,8 @@ export function SelectContent({
   sideOffset = 6,
   ...positionerProps
 }: BaseSelect.Positioner.Props & { glass?: Partial<LiquiGlassProps> }) {
+  const isFilterable = React.useContext(SelectFilterContext);
+
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner
@@ -144,9 +165,15 @@ export function SelectContent({
             />
           }
         >
-          <BaseSelect.List className="max-h-[var(--available-height)] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 lq-nest [--lq-inset:6px] [--lq-item-h:24px]">
-            {children}
-          </BaseSelect.List>
+          {isFilterable ? (
+            <div className="flex flex-col p-1.5 lq-nest [--lq-inset:6px] [--lq-item-h:24px]">
+              {children}
+            </div>
+          ) : (
+            <BaseSelect.List className="max-h-[var(--available-height)] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 lq-nest [--lq-inset:6px] [--lq-item-h:24px]">
+              {children}
+            </BaseSelect.List>
+          )}
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
@@ -181,8 +208,94 @@ export function SelectGroupLabel({ className, ...props }: BaseSelect.GroupLabel.
   );
 }
 
+const separatorClass = 'mx-2 my-[5px] h-px bg-[color-mix(in_srgb,var(--lq-text)_12%,transparent)]';
+
 export function SelectSeparator() {
+  return <BaseSelect.Separator className={separatorClass} />;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Filtering                                                                  */
+/* -------------------------------------------------------------------------- */
+
+const SearchIcon = (
+  <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden>
+    <circle cx="6" cy="6" r="4.25" stroke="currentColor" strokeWidth="1.6" />
+    <path d="m9.2 9.2 3.3 3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+const ClearIcon = (
+  <svg viewBox="0 0 10 10" width="7" height="7" fill="none" aria-hidden>
+    <path d="m2 2 6 6M8 2 2 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+/**
+ * The filter field at the top of a filterable select popup. Flat inside the
+ * popup's inset, taking the concentric item corner rather than a second lens.
+ */
+export function SelectInput({ className, ...props }: BaseSelect.Input.Props) {
   return (
-    <BaseSelect.Separator className="mx-2 my-[5px] h-px bg-[color-mix(in_srgb,var(--lq-text)_12%,transparent)]" />
+    <div className="relative mb-1 flex items-center text-[var(--lq-text-dim)]">
+      <span className="pointer-events-none absolute left-2 flex">{SearchIcon}</span>
+      <BaseSelect.Input
+        {...props}
+        className={cn(
+          'h-7 w-full min-w-0 border-none pr-7 pl-7 font-[inherit] text-[13px] leading-[18px] font-medium text-[var(--lq-text)] outline-none',
+          'lq-corner rounded-[var(--lq-item-radius)] bg-[color-mix(in_srgb,var(--lq-text)_7%,transparent)]',
+          'placeholder:text-[var(--lq-text-dim)]',
+          'transition-shadow duration-150 data-[highlighted]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--lq-accent)_50%,transparent)]',
+          className,
+        )}
+      />
+      <BaseSelect.Clear
+        aria-label="Clear"
+        className="absolute right-1.5 inline-flex size-4 cursor-default items-center justify-center rounded-full border-none bg-[color-mix(in_srgb,var(--lq-text)_28%,transparent)] p-0 text-[var(--lq-control)] outline-none hover:bg-[color-mix(in_srgb,var(--lq-text)_45%,transparent)]"
+      >
+        {ClearIcon}
+      </BaseSelect.Clear>
+    </div>
+  );
+}
+
+/**
+ * The scrollable item list inside a filterable select. Keeps `SelectInput`
+ * pinned above it and coordinates conditional separators between `SelectSection`s.
+ */
+export function SelectList({ className, ...props }: BaseSelect.List.Props) {
+  return (
+    <BaseSelect.List
+      {...props}
+      className={cn(
+        'flex max-h-[min(18rem,var(--available-height))] flex-col overflow-y-auto overscroll-contain',
+        '[&>[data-filter-section]:not([hidden])~[data-filter-section]:not([hidden])>[data-filter-separator]]:block',
+        className,
+      )}
+    />
+  );
+}
+
+/**
+ * A group that carries its own leading separator, shown only when another
+ * visible section precedes it. Use inside `SelectList` in place of
+ * `SelectGroup` + `SelectSeparator`.
+ */
+export function SelectSection({ children, ...props }: BaseSelect.Group.Props) {
+  return (
+    <BaseSelect.Group {...props} data-filter-section="">
+      <BaseSelect.Separator data-filter-separator="" className={cn(separatorClass, 'hidden')} />
+      {children}
+    </BaseSelect.Group>
+  );
+}
+
+/** Shown, and announced, when the query matches nothing. */
+export function SelectEmpty({ className, ...props }: BaseSelect.Empty.Props) {
+  return (
+    <BaseSelect.Empty
+      {...props}
+      className={cn('px-2 py-[5px] text-[13px] leading-[18px] text-[var(--lq-text-dim)]', className)}
+    />
   );
 }
