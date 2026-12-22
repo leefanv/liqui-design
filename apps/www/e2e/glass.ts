@@ -1,4 +1,4 @@
-import type { Page, Locator } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 /**
  * Glass is not settled when the page is "loaded".
@@ -74,8 +74,7 @@ async function settle(page: Page) {
 
 /**
  * Drags the home page's loose surface up and to the left, over an edge in the
- * backdrop. Shared because two suites need the same gesture: one asserts that
- * no filter was rebuilt by it, the other photographs the result.
+ * backdrop, so the check can assert that no filter was rebuilt by a translate.
  */
 export async function dragSurface(page: Page) {
   const handle = page.getByText('drag me over an edge');
@@ -86,14 +85,4 @@ export async function dragSurface(page: Page) {
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 - 160, box.y + box.height / 2 - 100, { steps: 12 });
   await page.mouse.up();
-}
-
-/** A docs preview surface, without the surrounding page chrome. */
-export function preview(page: Page, index = 0): Locator {
-  return page.locator('[data-preview]').nth(index);
-}
-
-/** The interactive stage on the home page. */
-export function stage(page: Page): Locator {
-  return page.locator('[data-glass-stage]');
 }
