@@ -6,7 +6,7 @@
 
 **React 液态玻璃组件库，不用 WebGL。**
 
-38 个基于 [Base UI](https://base-ui.com) 的组件，共用一个折射内核：canvas 预先烘焙的置换贴图，
+40 个基于 [Base UI](https://base-ui.com) 的组件，共用一个折射内核：canvas 预先烘焙的置换贴图，
 加一个 SVG 滤镜。没有任何逐帧渲染；只要背景是已知的，Safari 和 Firefox 里也一样折射。
 
 [English](./README.md) · 简体中文
@@ -120,12 +120,14 @@ export default function Page() {
 | [Fieldset](https://liqui.design/docs/components/fieldset) | 一个图例加一段间距，容器刻意不做成表面 |
 | [Form](https://liqui.design/docs/components/form) | 把服务端错误分派到对应的字段上 |
 | [Input](https://liqui.design/docs/components/input) | 玻璃表面里的透明输入框，两侧插槽共用同一枚透镜 |
+| [Listbox](https://liqui.design/docs/components/listbox) | 常驻可见的可选列表，所有选项落在同一块玻璃表面上 |
 | [Menu](https://liqui.design/docs/components/menu) | 下拉菜单，与作为触发器的玻璃按钮保持不重叠 |
 | [Menubar](https://liqui.design/docs/components/menubar) | 一条玻璃承载多个菜单，触发器在其中扁平化 |
 | [Meter](https://liqui.design/docs/components/meter) | 折射轨道上的读数，色晕会变色但不会滑动 |
 | [Navigation Menu](https://liqui.design/docs/components/navigation-menu) | 一块面板在各个触发器之间移动，并按档调整尺寸 |
 | [Number Field](https://liqui.design/docs/components/number-field) | 一块玻璃一个镜面，加减按钮只是它的分区 |
 | [OTP Field](https://liqui.design/docs/components/otp-field) | 六个相同的表面只花一份成本，共用同一张缓存贴图 |
+| [Password Field](https://liqui.design/docs/components/password-field) | 透明密码输入框与扁平显隐按钮共用同一块玻璃表面 |
 | [Popover](https://liqui.design/docs/components/popover) | 带指示尾巴的玻璃面板，内部承载扁平化的控件 |
 | [Preview Card](https://liqui.design/docs/components/preview-card) | Popover 的表面，磨砂调得更重 |
 | [Progress](https://liqui.design/docs/components/progress) | 轨道是透镜，填充只是覆在其上的一层色晕 |

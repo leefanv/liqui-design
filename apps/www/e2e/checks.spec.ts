@@ -7,8 +7,7 @@ import { dragSurface, waitForGlass } from './glass';
  *
  * Everything here states an invariant directly rather than by comparing pixels,
  * so it needs no baseline, cannot drift with a graphics-stack update, and gives
- * a legible failure. `visual.spec.ts` holds the screenshot suite, which is a
- * local tool — see CONTRIBUTING.
+ * a legible failure.
  */
 
 test.describe('no console errors', () => {
@@ -25,6 +24,8 @@ test.describe('no console errors', () => {
     '/docs/components/popover',
     '/docs/components/tooltip',
     '/docs/components/select',
+    '/docs/components/listbox',
+    '/docs/components/password-field',
     // The third trigger that has to opt out of the native button, and the one
     // whose documented snippet says so — which is how the warning got out last
     // time.

@@ -355,12 +355,12 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Glass Select",
-      "description": "A select with a glass trigger and a glass popup, kept from overlapping each other.",
+      "description": "A select with a glass trigger, a glass popup kept apart from it, and type-to-filter.",
       "meta": {
         "added": "2026-08-10"
       },
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "@liqui-design/glass"
       ],
       "registryDependencies": [
@@ -999,6 +999,54 @@
       ]
     },
     {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Glass Listbox",
+      "description": "An always-visible list of selectable options on a single glass surface.",
+      "meta": {
+        "added": "2026-12-22"
+      },
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@liqui-design/glass"
+      ],
+      "registryDependencies": [
+        "https://liqui.design/r/liqui.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/ui/listbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/listbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Glass Password Field",
+      "description": "A password input and flat visibility toggle sharing one glass surface.",
+      "meta": {
+        "added": "2026-12-22"
+      },
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@liqui-design/glass"
+      ],
+      "registryDependencies": [
+        "https://liqui.design/r/liqui.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "button-demo",
       "type": "registry:example",
       "title": "Button",
@@ -1205,6 +1253,21 @@
       "files": [
         {
           "path": "registry/liqui/examples/select-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-filter",
+      "type": "registry:example",
+      "title": "Select — Filtering",
+      "description": "A search field pinned above the select list that narrows grouped options as you type.",
+      "registryDependencies": [
+        "https://liqui.design/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/examples/select-filter.tsx",
           "type": "registry:example"
         }
       ]
@@ -1942,6 +2005,52 @@
       "files": [
         {
           "path": "registry/liqui/examples/otp-field-grouped.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "listbox-demo",
+      "type": "registry:example",
+      "title": "Listbox",
+      "description": "Grouped options on an inline glass list.",
+      "registryDependencies": [
+        "https://liqui.design/r/listbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/examples/listbox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "listbox-multiple",
+      "type": "registry:example",
+      "title": "Listbox — Multiple",
+      "description": "Independent multi-selection on a glass listbox.",
+      "registryDependencies": [
+        "https://liqui.design/r/listbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/examples/listbox-multiple.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-field-demo",
+      "type": "registry:example",
+      "title": "Password Field",
+      "description": "A password input and flat visibility toggle inside one glass field.",
+      "registryDependencies": [
+        "https://liqui.design/r/password-field.json",
+        "https://liqui.design/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/liqui/examples/password-field-demo.tsx",
           "type": "registry:example"
         }
       ]
